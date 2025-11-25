@@ -26,10 +26,19 @@ public class LogicManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void gameOver()
+public void gameOver()
+{
+    gameOverSound.Play();
+    gameOverScreen.SetActive(true);
+
+    // Save Best Score
+    int bestScore = PlayerPrefs.GetInt("BestScore", 0);
+    if (PlayerScore > bestScore)
     {
-        gameOverSound.Play();
-        gameOverScreen.SetActive(true);
-        Time.timeScale = 0f;
+        PlayerPrefs.SetInt("BestScore", PlayerScore);
     }
+
+    Time.timeScale = 0f;
+}
+
 }

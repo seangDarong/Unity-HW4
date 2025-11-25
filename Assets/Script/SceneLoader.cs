@@ -7,6 +7,7 @@ public class SceneLoader : MonoBehaviour
     public void LoadMainMenu()
     {
         SceneManager.LoadScene(0);
+        Time.timeScale = 1f;
     }
 
     // Load Game Scene (SampleScene, index 1)
